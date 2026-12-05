@@ -1,69 +1,67 @@
+import { BookOpen, CalendarDays, Layers3, Snowflake } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+import { preload } from "react-dom";
+import { archiveRepository } from "@/lib/archive-source.mjs";
+import { episodeById, episodeCode, episodeCount, winterSpecials } from "@/lib/episodes";
+import { CafeHero } from "./components/cafe-hero";
+import { EpisodeMenu } from "./components/episode-menu";
+import { ContinueReading } from "./components/reading-shelf";
+import { Brand } from "./components/site-header";
+import { TornPaperCorners } from "./components/torn-paper-corners";
 
 export default function Home() {
+  preload("/images/central-perk-winter.webp", { as: "image" });
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main id="main-content">
+      <TornPaperCorners />
+      <CafeHero />
+      <aside className="archive-strip page-width" aria-label="About the archive">
+        <div className="archive-strip-inner">
+          <span><Layers3 aria-hidden="true" /> <strong>10</strong> seasons</span>
+          <span><BookOpen aria-hidden="true" /> <strong>{episodeCount}</strong> episodes</span>
+          <span><CalendarDays aria-hidden="true" /> <strong>1994–2004</strong></span>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </aside>
+      <ContinueReading />
+      <EpisodeMenu />
+      <section id="winter" className="winter-section" aria-labelledby="winter-heading">
+        <div className="page-width">
+          <p className="type-caption section-kicker"><Snowflake size={15} strokeWidth={1.55} aria-hidden="true" /> Seasonal reading</p>
+          <h2 id="winter-heading" className="type-section-label">Winter specials</h2>
+          <div className="winter-grid">
+            {winterSpecials.map((pick) => {
+              const episode = episodeById.get(pick.id)!;
+              return (
+                <Link href={`/scripts/${episode.id}`} className="winter-card" key={pick.id} prefetch={false}>
+                  <div className="winter-card-image">
+                    <Image src={`/images/${pick.image}.webp`} fill sizes="(max-width: 479px) 110px, (max-width: 639px) 136px, 210px" alt="" />
+                  </div>
+                  <div className="winter-card-body">
+                    <p className="type-caption winter-card-meta">{episodeCode(episode)}</p>
+                    <h3>{episode.title}</h3>
+                    <p className="winter-card-description">{pick.description}</p>
+                    <span className="winter-cta"><BookOpen size={16} aria-hidden="true" /> Read the script</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+      <footer id="about" className="site-footer">
+        <div className="page-width footer-inner">
+          <div className="footer-copy">
+            <Brand />
+            <p>A fan-made reading room inspired by the coffeehouse where Rachel, Monica, Phoebe, Joey, Chandler and Ross kept coming back to the same orange couch.</p>
+          </div>
+          <nav className="footer-links" aria-label="Archive credits and extras">
+            <Link href="/scripts/07outtakes">Season seven outtakes</Link>
+            <a href={archiveRepository} target="_blank" rel="noreferrer">Transcript source</a>
+            <a href="https://commons.wikimedia.org/wiki/File:Cafe_ambiance.ogg" target="_blank" rel="noreferrer">Café audio by Marble Toast</a>
+          </nav>
+        </div>
+      </footer>
+    </main>
   );
 }

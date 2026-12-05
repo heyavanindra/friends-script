@@ -1,36 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Friends Scripts · Central Perk Edition
 
-## Getting Started
+A local Next.js reading room for *Friends*, using Sleekfolio’s dark design system with a winter Central Perk setting. The archive is searchable by title or episode code. The reader marks scenes and speakers, supports text sizing, and shows reading progress.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+bun install
+bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open the local URL printed by Next.js. The reader uses [the selected transcript archive](https://github.com/edersoncorbari/friends-scripts) at a pinned revision. You can import the source files for offline reading with `bun run archive:import` or reuse a copy you already downloaded with `bun run archive:import /path/to/friends-scripts`. The local files are ignored by Git. With no local copy, the reader requests the transcript from GitHub on demand.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The catalog covers 236 episodes across 227 main transcripts, with some two-part episodes sharing a page. It also includes the uncut version of Ross’s wedding and season seven outtakes.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The reader saves your latest position automatically and supports one bookmark per episode. Continue reading and bookmarks stay in the current browser.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Goeist Sans and Goeist Mono are self-hosted. The site uses Sleekfolio’s stagger and pill animations, Motion for interactive elements, GSAP for the café backdrop’s pointer response, and Three.js for optional snow. The café sound is off until a visitor turns it on. The recording is adapted from [Café ambiance by Marble Toast (CC0)](https://commons.wikimedia.org/wiki/File:Cafe_ambiance.ogg).
